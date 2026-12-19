@@ -49,9 +49,10 @@ def show_results(message_combination: dict):
 # value goes up by 1 point if it's a match
 def search_dictionary(message_combination: dict):
     for key in message_combination:
+        lowered = key.lower() #key gets lowered so that capitalized words are recognized
         dictionary = iter(words.words())
         for word in dictionary:
-            if word in key:
+            if word.lower() in lowered:
                 message_combination[key] += 1
 
 
